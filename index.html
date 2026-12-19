@@ -50,24 +50,72 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 @media(max-width:1000px){.nl{display:none}.wm{display:none}.op{margin-inline-start:auto}}
 /* mobile */
 body.mob{--u:1px}
-body.mob #nav{height:64px;padding:0 18px}body.mob .mn{width:24px;height:16px}body.mob .logo{left:47%;top:32px;font-size:clamp(19px,5.2vw,26px)}
+body.mob #nav{height:64px;padding:0 calc(18px + env(safe-area-inset-right,0px)) 0 calc(18px + env(safe-area-inset-left,0px))}body.mob .mn{width:24px;height:16px}body.mob .logo{left:47%;top:32px;font-size:clamp(19px,5.2vw,26px)}
 body.mob .op{height:30px;padding:0 11px;font-size:9.5px;letter-spacing:.12em;margin-inline-start:auto}
 body.mob .h,body.mob #s1a .h,body.mob #s3t .h{font-size:clamp(29px,6.4vw,50px);line-height:1.06;letter-spacing:0}body.mob .eb{font-size:11px}
 body.mob .p{font-size:clamp(15px,2.3vw,19px);line-height:1.4}body.mob .btn{height:40px;padding:0 18px;font-size:11.5px}
 body.mob #s1a{left:22px;top:84px}body.mob #s1a .btn{display:none}body.mob #s1a .h{margin:14px 0 0}
-body.mob #s1b{left:22px;top:auto;bottom:78px;width:min(330px,80vw)}body.mob #s1b .h{display:none}body.mob #s1b .p{width:auto;margin:0 0 16px}
+body.mob #s1b{left:calc(22px + env(safe-area-inset-left,0px));top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:min(330px,80vw)}body.mob #s1b .h{display:none}body.mob #s1b .p{width:auto;margin:0 0 16px}
 body.mob #s2t{top:84px}body.mob #s2t .h{font-size:clamp(22px,5.6vw,42px);margin-top:12px;letter-spacing:.02em}body.mob .arr{display:none}
 body.mob .lab .w{font-size:10.5px;margin-left:7px}body.mob .lab .w em{display:none}
 body.mob #s3t{left:22px;top:84px}body.mob #s3t .it{font-size:19px;margin:2px 0 14px}body.mob .tag{font-size:9.5px}body.mob .tag i{height:8px;margin-top:4px}
-body.mob #pr{left:0;right:0;top:auto;bottom:76px;text-align:center}body.mob #pr b{font-size:54px}body.mob #pr b small{font-size:13px}body.mob #pr span{display:none}
-body.mob #ct{top:auto;bottom:22px;gap:8px}body.mob #ct .btn{height:36px;font-size:10px;padding:0 12px}
-body.mob #dash{top:auto;bottom:10px}body.mob #dash i{width:28px}body.mob #chat{width:52px;height:52px;right:16px;bottom:16px}
+body.mob #pr{left:0;right:0;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));text-align:center}body.mob #pr b{font-size:54px}body.mob #pr b small{font-size:13px}body.mob #pr span{display:none}
+body.mob #ct{top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px));gap:8px}body.mob #ct .btn{height:36px;font-size:10px;padding:0 12px}
+body.mob #dash{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}body.mob #dash i{width:28px}body.mob #chat{width:52px;height:52px;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 html[lang=ar] :is(.h,.p,.eb,.btn,.w,.tag,.nl,.op,.wm,.it,#pr span,#pr small){font-family:'Tajawal',sans-serif!important;letter-spacing:0!important;text-transform:none!important;-webkit-text-stroke:0!important;text-indent:0!important;font-style:normal!important}
 html[lang=ar] .h{font-size:calc(44*var(--u))!important;line-height:1.25!important;font-weight:700}html[lang=ar] .p{font-size:calc(22*var(--u))!important;line-height:1.7!important}html[lang=ar] #s1b{width:calc(380*var(--u))}html[lang=ar] .it{font-size:calc(28*var(--u))!important}
 html[lang=ar] body.mob .h{font-size:clamp(24px,6vw,40px)!important}html[lang=ar] body.mob #s2t .h{font-size:clamp(20px,5vw,34px)!important}html[lang=ar] body.mob .p{font-size:clamp(14px,2.2vw,18px)!important}
 html[lang=ar] #pr b{font-family:'Tajawal',sans-serif!important;font-weight:500}
 .rial{display:inline-block;height:.4em;width:calc(.4em*1.9257);margin-inline-start:.16em;background:var(--ink);-webkit-mask:var(--r) center/contain no-repeat;mask:var(--r) center/contain no-repeat;vertical-align:baseline}
 .btn.wab{width:calc(44*var(--u));padding:0;justify-content:center}.btn.wab svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:currentColor;stroke:none}body.mob #ct .wab{width:36px;padding:0}
+/* ---- responsive: all devices ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+/* desktop / landscape layout: minimum readable sizes on small screens (landscape phones, iPad landscape) */
+body:not(.mob) .eb{font-size:max(calc(17.5*var(--u)),11px)}
+body:not(.mob) .p{font-size:max(calc(25.5*var(--u)),14px)}
+body:not(.mob) #s1b .p{width:max(calc(380*var(--u)),230px)}
+body:not(.mob) .btn{height:max(calc(54*var(--u)),38px);font-size:max(calc(15.5*var(--u)),11.5px);padding:0 max(calc(26*var(--u)),18px)}
+body:not(.mob) #ct .btn{height:max(calc(44*var(--u)),36px);font-size:max(calc(13*var(--u)),11px)}
+body:not(.mob) .btn.wab{width:max(calc(44*var(--u)),36px);padding:0}
+body:not(.mob) .btn.wab svg{width:max(calc(22*var(--u)),18px);height:max(calc(22*var(--u)),18px)}
+body:not(.mob) .nl{font-size:max(calc(13.5*var(--u)),11px)}
+body:not(.mob) .op{height:max(calc(40*var(--u)),32px);font-size:max(calc(13*var(--u)),11px)}
+body:not(.mob) .wm{font-size:max(calc(25*var(--u)),17px)}
+body:not(.mob) .logo{font-size:max(calc(42.5*var(--u)),24px)}
+body:not(.mob) .lab .w{font-size:max(calc(18.5*var(--u)),12px)}
+body:not(.mob) .tag{font-size:max(calc(17*var(--u)),11px)}
+body:not(.mob) #s3t .it{font-size:max(calc(31*var(--u)),18px)}
+body:not(.mob) #pr b small{font-size:max(calc(20*var(--u)),13px)}
+body:not(.mob) #pr span{font-size:max(calc(14*var(--u)),11px)}
+body:not(.mob) #chat{width:max(calc(72*var(--u)),48px);height:max(calc(72*var(--u)),48px);right:max(calc(26*var(--u)),14px)}
+html[lang=ar] body:not(.mob) .p{font-size:max(calc(22*var(--u)),14px)!important}
+html[lang=ar] body:not(.mob) .h{font-size:max(calc(44*var(--u)),22px)!important}
+html[lang=ar] body:not(.mob) .it{font-size:max(calc(28*var(--u)),18px)!important}
+/* tablets in portrait (iPad etc.) */
+@media(min-width:600px){
+body.mob #nav{height:84px}body.mob .mn{width:30px;height:20px}body.mob .logo{top:42px;font-size:clamp(28px,4.4vw,40px)}
+body.mob .op{height:38px;padding:0 16px;font-size:12px}
+body.mob .eb{font-size:14px}
+body.mob .p{font-size:clamp(20px,2.8vw,26px)}
+html[lang=ar] body.mob .p{font-size:clamp(19px,2.6vw,24px)!important}
+body.mob #s1a,body.mob #s2t,body.mob #s3t{top:112px}
+body.mob #s1b{width:min(460px,70vw)}
+body.mob .btn{height:52px;padding:0 26px;font-size:13px}
+body.mob .lab .w{font-size:15px;margin-left:10px}
+body.mob .tag{font-size:13px}body.mob .tag i{height:12px;margin-top:6px}
+body.mob #s3t .it{font-size:28px}
+body.mob #pr b{font-size:90px}body.mob #pr b small{font-size:22px}
+body.mob #pr{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+body.mob #ct{bottom:calc(34px + env(safe-area-inset-bottom,0px));gap:12px}
+body.mob #ct .btn{height:46px;font-size:12px;padding:0 18px}body.mob #ct .wab{width:46px;padding:0}
+body.mob #dash{bottom:calc(16px + env(safe-area-inset-bottom,0px))}body.mob #dash i{width:40px}
+body.mob #chat{width:64px;height:64px}
+}
+/* very small phones */
+@media(max-width:360px){body.mob .btn{padding:0 14px}body.mob #pr b{font-size:46px}}
+/* notch / landscape safe areas */
+#chat{right:max(calc(26*var(--u)),calc(14px + env(safe-area-inset-right,0px)))}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none!important}}
 </style></head><body>
 <nav id="nav"><button class="mn" aria-label="Menu"><i></i><i></i><i></i></button><span class="wm" data-i="wm"></span><a class="logo" href="#" data-s="0">RHN</a>
@@ -105,7 +153,7 @@ const labE=NT.map((n,i)=>{const d=document.createElement('div');d.className='ui 
 const tgE=KD.tg.map((t,i)=>{const d=document.createElement('div');d.className='ui tag';d.innerHTML=`${t[2]}<i></i>`;$('#tags').appendChild(d);return d});
 const mp=(x,y)=>[W/2+(x-K.cw/2)*U,H/2+(y-K.ch/2)*U];
 function layout(){
- W=innerWidth;H=innerHeight;mob=W<=820;K=mob?KM:KD;U=Math.min(W/K.cw,H/K.ch);document.body.classList.toggle('mob',mob);
+ W=innerWidth;H=innerHeight;mob=W/H<1.05;K=mob?KM:KD;U=Math.min(W/K.cw,H/K.ch);document.body.classList.toggle('mob',mob);
  document.documentElement.style.setProperty('--u',(mob?1:Math.min(W/1440,H/810))+'px');
  RL=mob?5.2:6;$('#spacer').style.height=(RL*H)+'px';$('#story').style.height=(H+RL*H)+'px';
  labE.forEach((d,i)=>{const[x,y]=mp(K.lab[0],K.col[1]+i*K.col[2]);d.style.left=x+'px';d.style.top=y+'px';d.style.transform='translateY(-50%)'});
@@ -157,8 +205,8 @@ function go(pc){const y=pc/100*RL*H;lenis?lenis.scrollTo(y,{duration:1.2}):scrol
 document.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.s*(a.dataset.s=='90'?1:1))});
 $('#nx').onclick=()=>go(40);$('#pv').onclick=()=>go(30);
 const RIAL="data:image/png;base64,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";document.documentElement.style.setProperty('--r',`url(${RIAL})`);
-const T={ar:{msg:"مرحبًا RHN، أرغب في طلب:\n\nالمنتج: عطر برايفت من RHN\nالحجم: 100 مل\nالرائحة: منعشة\nالنغمات: برغموت، الهيل، ياسمين، عود، لذر، باتشولي، خشب صندل\nالسعر: 8 ريال عماني",wm:"برايفت",nb:"العطر",nn:"النغمات",no:"اطلب",op:"اطلب الآن",e1:"القسم 1 — العطر",h1:"برايفت،<br>عطرٌ تتكشّف<br>نغماته واحدةً واحدة.",ord:"اطلب الآن",h1b:"منعش<br>من RHN.",p1b:"مزيج فاخر خالد في عطر منعش، 100 مل لحضور يومي بأناقة.",e2:"القسم 2 — النغمات",h2:"سبع نغمات، عطرٌ واحد.",h3:"مزيج فاخر<br>لا يعرف الزمن.",it3:"برايفت من RHN.",wa:"اطلب عبر واتساب",omr:"ر.ع",pv:'٨<i class="rial" role="img" aria-label="ريال عماني"></i>',prs:"برايفت عطر · 100 مل",tg:["100 مل","رائحة منعشة","عطر فاخر","7 نغمات"],chat:"واتساب",title:"برايفت عطر | RHN",alt:"عطر برايفت من RHN، 100 مل"},
-en:{msg:"Hello RHN, I would like to order:\n\nProduct: Private Perfume by RHN\nSize: 100 ML\nScent: Fresh\nNotes: Bergamot, Cardamom, Jasmine, Oud, Leather, Patchouli, Sandalwood\nPrice: 8 OMR",wm:"Private",nb:"PERFUME",nn:"NOTES",no:"ORDER",op:"ORDER NOW",e1:"SECTION 1 — THE PERFUME",h1:"Private,<br>a perfume told<br>one note at a time.",ord:"Order now",h1b:"Fresh<br>by RHN.",p1b:"A timeless blend of luxury in a fresh perfume, 100 ML made for everyday wear.",e2:"SECTION 2 — THE NOTES",h2:"Seven notes, one perfume.",h3:"A timeless<br>blend of luxury.",it3:"Private by RHN.",wa:"Order on WhatsApp",omr:"OMR",pv:'8<small>OMR</small>',prs:"PRIVATE PERFUME · 100 ML",tg:["100 ML","FRESH SCENT","LUXURY PERFUME","7 NOTES"],chat:"WhatsApp",title:"Private Perfume | RHN",alt:"Private perfume by RHN, 100ml bottle"}};
+const T={ar:{msg:"مرحبًا RHN، أرغب في طلب:\n\nالمنتج: عطر برايفت من RHN\nالحجم: 100 مل\nالرائحة: منعشة\nالمواصفات: برغموت، الهيل، ياسمين، عود، لذر، باتشولي، خشب صندل\nالسعر: 8 ريال عماني",wm:"برايفت",nb:"العطر",nn:"المواصفات",no:"اطلب",op:"اطلب الآن",e1:"القسم 1 — العطر",h1:"برايفت،<br>عطرٌ تتكشّف<br>مواصفاته واحدةً واحدة.",ord:"اطلب الآن",h1b:"منعش<br>من RHN.",p1b:"مزيج فاخر خالد في عطر منعش، 100 مل لحضور يومي بأناقة.",e2:"القسم 2 — المواصفات",h2:"سبع مواصفات، عطرٌ واحد.",h3:"مزيج فاخر<br>لا يعرف الزمن.",it3:"برايفت من RHN.",wa:"اطلب عبر واتساب",omr:"ر.ع",pv:'٨<i class="rial" role="img" aria-label="ريال عماني"></i>',prs:"برايفت عطر · 100 مل",tg:["100 مل","رائحة منعشة","عطر فاخر","7 مواصفات"],chat:"واتساب",title:"برايفت عطر | RHN",alt:"عطر برايفت من RHN، 100 مل"},
+en:{msg:"Hello RHN, I would like to order:\n\nProduct: Private Perfume by RHN\nSize: 100 ML\nScent: Fresh\nNotes: Bergamot, Cardamom, Jasmine, Oud, Leather, Patchouli, Sandalwood\nPrice: 8 OMR",wm:"Private",nb:"PERFUME",nn:"SPECS",no:"ORDER",op:"ORDER NOW",e1:"SECTION 1 — THE PERFUME",h1:"Private,<br>a perfume told<br>one note at a time.",ord:"Order now",h1b:"Fresh<br>by RHN.",p1b:"A timeless blend of luxury in a fresh perfume, 100 ML made for everyday wear.",e2:"SECTION 2 — THE SPECS",h2:"Seven notes, one perfume.",h3:"A timeless<br>blend of luxury.",it3:"Private by RHN.",wa:"Order on WhatsApp",omr:"OMR",pv:'8<small>OMR</small>',prs:"PRIVATE PERFUME · 100 ML",tg:["100 ML","FRESH SCENT","LUXURY PERFUME","7 NOTES"],chat:"WhatsApp",title:"Private Perfume | RHN",alt:"Private perfume by RHN, 100ml bottle"}};
 let L='en';try{L=localStorage.getItem('lg2')||'en'}catch(e){}
 function setLang(l){L=l;try{localStorage.setItem('lg2',l)}catch(e){}
  const r=document.documentElement;r.lang=l;r.dir=l=='ar'?'rtl':'ltr';
